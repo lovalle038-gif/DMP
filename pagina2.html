@@ -1,0 +1,93 @@
+<!DOCTYPE html> 
+<html lang="es"> 
+<head>
+  <meta charset="UTF-8"> <!-- Codificación de caracteres -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Diseño responsive -->
+  <title>Reportes - Sistema de Proyectos Municipales</title> <!-- Título de la pestaña -->
+
+  <!-- Estilos externos -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Favicon institucional -->
+  <link rel="icon" type="image/png" href="img/favicon.png">
+</head>
+<body>
+  <!-- Encabezado principal -->
+  <header class="encabezado">
+    <!-- Logo institucional -->
+    <img src="img/logo-torre.png" alt="Logo Municipalidad San Cristóbal Totonicapán" class="logo">
+
+    <!-- Títulos centrados -->
+    <div class="titulos">
+      <h1>Municipalidad de San Cristóbal Totonicapán</h1>
+      <h2>Dirección Municipal de Planificación</h2>>
+    </div>
+
+    <!-- Barra de navegación -->
+    <nav>
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="pagina2.html">Reportes</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Contenido principal -->
+  <main class="contenido-principal">
+    <!-- Panel de reportes -->
+    <section class="panel-datos">
+      <h2>Reportes de Proyectos</h2>
+
+      <!-- Tarjetas de estadísticas -->
+      <div class="tarjetas-stats">
+        <!-- Total de proyectos -->
+        <div class="stat-card stat-total">
+          <span class="stat-valor" id="totalProyectos">0</span>
+          <span class="stat-etiqueta">Total</span>
+        </div>
+
+        <!-- Promedio de duración -->
+        <div class="stat-card stat-promedio">
+          <span class="stat-valor" id="promedioDuracion">0</span>
+          <span class="stat-etiqueta">Promedio días</span>
+        </div>
+
+        <!-- Proyectos en ejecución -->
+        <div class="stat-card stat-aprobados">
+          <span class="stat-valor" id="enEjecucion">0</span>
+          <span class="stat-etiqueta">En Ejecución</span>
+        </div>
+
+        <!-- Proyectos finalizados -->
+        <div class="stat-card stat-reprobados">
+          <span class="stat-valor" id="finalizados">0</span>
+          <span class="stat-etiqueta">Finalizados</span>
+        </div>
+      </div>
+
+      <!-- Barra de progreso general -->
+      <div class="barra-progreso-contenedor">
+        <span>Avance general</span>
+        <div class="barra-fondo">
+          <!-- Este div se llenará dinámicamente con JS -->
+          <div class="barra-relleno" id="barraAvance" style="width: 0%;"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="pie-pagina">
+    <p>&copy; 2026 - Municipalidad de San Cristóbal Totonicapán - Sistema de Proyectos</p>
+  </footer>
+
+  <!-- jQuery -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+  <!-- SweetAlert2 -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <!-- Script para estadísticas -->
+  <script src="js/reportes.js"></script>
+</body>
+</html>
