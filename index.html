@@ -1,0 +1,137 @@
+<!DOCTYPE html> <!-- Declaración obligatoria de HTML5 -->
+<html lang="es"> <!-- Idioma del documento en español -->
+<head>
+  <meta charset="UTF-8"> <!-- Codificación de caracteres -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Diseño responsive -->
+  <title>Sistema de control - Proyectos Municipales</title> <!-- Título de la pestaña -->
+
+  <!-- Estilos externos -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Favicon: escudo institucional en la pestaña del navegador -->
+  <link rel="icon" type="image/png" href="img/favicon.png">
+</head>
+<body>
+  <!-- Encabezado principal con clase para aplicar estilos -->
+  <header class="encabezado">
+    <!-- Logo de la municipalidad en el header -->
+    <img src="img/logo-torre.png" alt="Logo Municipalidad San Cristóbal Totonicapán" class="logo">
+    
+    <!-- Contenedor de títulos -->
+    <div class="titulos">
+      <h1>Municipalidad de San Cristóbal Totonicapán</h1>
+      <h2>Dirección Municipal de Planificación</h2>
+    </div>
+    
+    <!-- Barra de navegación -->
+    <nav>
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="pagina2.html">Reportes</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Contenido principal -->
+  <main class="contenido-principal">
+    
+    <!-- Panel formulario (columna izquierda) -->
+    <section id="registro" class="panel-formulario">
+      <h2 class="panel-titulo">Registrar Proyecto</h2>
+      <form id="formProyecto">
+        <!-- Campo NOG -->
+        <div class="campo-grupo">
+          <label for="nog">NOG:</label>
+          <input type="number" id="nog" name="nog" required>
+          <span id="err-nog" class="msg-error"></span>
+        </div>
+
+        <!-- Campo nombre del proyecto -->
+        <div class="campo-grupo">
+          <label for="nombre">Nombre del Proyecto:</label>
+          <input type="text" id="nombre" name="nombre" required>
+          <span id="err-nombre" class="msg-error"></span>
+        </div>
+
+        <!-- Campo fecha de inicio -->
+        <div class="campo-grupo">
+          <label for="fechaInicio">Fecha de Inicio:</label>
+          <input type="date" id="fechaInicio" name="fechaInicio" required>
+        </div>
+
+        <!-- Campo fecha de fin -->
+        <div class="campo-grupo">
+          <label for="fechaFin">Fecha de Fin:</label>
+          <input type="date" id="fechaFin" name="fechaFin" required>
+        </div>
+
+        <!-- Campo estado del proyecto -->
+        <div class="campo-grupo">
+          <label for="estado">Estado:</label>
+          <select id="estado" name="estado" required>
+            <option value="planificado">Planificado</option>
+            <option value="ejecucion">En Ejecución</option>
+            <option value="finalizado">Finalizado</option>
+          </select>
+        </div>
+
+        <!-- Botones del formulario -->
+        <div class="grupo-botones">
+          <button type="submit" class="btn btn-primario">Agregar Proyecto</button>
+          <button type="reset" class="btn btn-secundario">Limpiar</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Panel de datos (columna derecha) -->
+<section id="lista" class="panel-datos">
+  <h2>Listado de Proyectos</h2>
+
+  <!-- Filtros por estado -->
+  <div class="filtros">
+    <span class="filtros-etiqueta">Filtrar:</span>
+    <button class="btn-filtro activo" data-filtro="todos">Todos</button>
+    <button class="btn-filtro" data-filtro="planificado">Planificados</button>
+    <button class="btn-filtro" data-filtro="ejecucion">En Ejecución</button>
+    <button class="btn-filtro" data-filtro="finalizado">Finalizados</button>
+  </div>
+
+  <!-- Tabla de proyectos -->
+  <div class="tabla-contenedor">
+    <table class="tabla-estudiantes">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>NOG</th>
+          <th>Nombre</th>
+          <th>Inicio</th>
+          <th>Fin</th>
+          <th>Estado</th>
+        </tr>
+      </thead>
+      <tbody id="cuerpoTabla">
+        <!-- Aquí se insertan los proyectos dinámicamente con JS -->
+      </tbody>
+    </table>
+  </div>
+</section>
+
+   
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="pie-pagina">
+    <p>&copy; 2026 - Municipalidad de San Cristóbal Totonicapán - Sistema de Proyectos</p>
+  </footer>
+
+  <!-- jQuery -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+  <!-- SweetAlert2 -->
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <!-- Script principal de JavaScript -->
+  <script src="js/main.js"></script>
+</body>
+</html>
+
